@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Home Pages{% endblock %}</title>
+    <title>My Blog-Website</title>
 </head>
 <body>
-    {% block content %}
-    {% endblock %}
+{% if user.is_authenticated %}
+<p>Hello, {{user.username}}</p>
+{% else %}
+<a href="{% url 'accounts:login' %}">Login</a>
+{% endif %}
+
+{% block content %}
+{% endblock %}
 </body>
 </html>
