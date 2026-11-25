@@ -9,9 +9,20 @@
 <p>Hello, {{user.username}}</p>
 {% else %}
 <a href="{% url 'accounts:login' %}">Login</a>
+<span>or</span>
+<a href="{% url 'accounts:register' %}">Register</a>
 {% endif %}
 
 {% block content %}
 {% endblock %}
+<hr/>
+
+{% if user.is_authenticated %}
+<form action="{% url 'accounts:logout' %}" method="post">
+    {% csrf_token %}
+    <button name="submit">Log out</button>
+</form>
+
+{% endif %}
 </body>
 </html>
