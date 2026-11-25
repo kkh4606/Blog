@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<p>Posts</p>
+<p><a href="{% url 'my_blog:post_create' %}">Create new post</a></p>
+<div>
+    {% for post in posts %}
+    <p><a href="{% url 'my_blog:post' post.id %}">{{post.content}}</a></p>
+    <p>{{post.date_added}}</p>
+
+    <br>
+
+    {% endfor %}
+</div>
+{% endblock %}

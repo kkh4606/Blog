@@ -1,0 +1,14 @@
+from django.urls import path
+from . import views
+
+app_name = "my_blog"
+urlpatterns = [
+    # Page for showing posts
+    path("", views.get_blog_posts, name="posts"),
+    # Show a single post page
+    path("posts/<int:post_id>/", views.get_post, name="post"),
+    # Create Post
+    path("create_post/", views.post_create, name="post_create"),
+    # Update existing post
+    path("update_post/<int:post_id>", views.post_update, name="post_update"),
+]

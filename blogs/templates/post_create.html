@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<p>Post create:</p>
+<form action="{% url 'my_blog:post_create' %}" method="post">
+    {% csrf_token %}
+    {{form.as_div}}
+    <button name="submit">Add post</button>
+</form>
+{% endblock %}
