@@ -5,6 +5,8 @@
     <title>My Blog-Website</title>
 </head>
 <body>
+<p><a href="{% url 'my_blog:index' %}">My blog</a>
+    <a href="{% url 'my_blog:posts' %}">Posts</a></p>
 {% if user.is_authenticated %}
 <p>Hello, {{user.username}}</p>
 {% else %}

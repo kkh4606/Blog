@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-{% if user.is_authenticated %}
+
 <p><a href="{% url 'my_blog:post_create' %}">Create new post</a></p>
 <div>
     {% for post in posts %}
@@ -11,8 +11,6 @@
 
     {% endfor %}
 </div>
-{% else %}
-<p>Login or Register to create posts</p>
-{% endif %}
+
 
 {% endblock %}

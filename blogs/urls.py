@@ -3,8 +3,10 @@ from . import views
 
 app_name = "my_blog"
 urlpatterns = [
+    # Home page
+    path("", views.index, name="index"),
     # Page for showing posts
-    path("", views.get_blog_posts, name="posts"),
+    path("posts/", views.get_blog_posts, name="posts"),
     # Show a single post page
     path("posts/<int:post_id>/", views.get_post, name="post"),
     # Create Post
