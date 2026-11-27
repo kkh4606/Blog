@@ -126,5 +126,5 @@ MAILERS = {
 }
 # Settings
 
-LOGIN_REDIRECT_URL = "my_blog:posts"
-LOGOUT_REDIRECT_URL = "my_blog:posts"
+LOGIN_REDIRECT_URL = "my_blog:index"
+LOGOUT_REDIRECT_URL = "my_blog:index"

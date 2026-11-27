@@ -2,15 +2,15 @@
 {% block content %}
 
 <p><a href="{% url 'my_blog:post_create' %}">Create new post</a></p>
-<div>
+<ul>
     {% for post in posts %}
-    <p><a href="{% url 'my_blog:post' post.id %}">{{post.content}}</a></p>
-    <p>{{post.date_added}}</p>
-
-    <br>
+    <li><a href="{% url 'my_blog:post' post.id %}">{{post.content}}</a></li>
+    <li>{{post.date_added}}</li>
+    <li>author by: {{post.owner}}</li>
 
     {% endfor %}
-</div>
+</ul>
 
 
 {% endblock %}
+

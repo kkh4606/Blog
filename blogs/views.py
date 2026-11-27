@@ -13,7 +13,6 @@ def index(request):
     return render(request, "index.html")
 
 
-@login_required
 def get_blog_posts(request):
     """Get all blog posts"""
 
@@ -23,7 +22,6 @@ def get_blog_posts(request):
     return render(request, "posts.html", context)
 
 
-@login_required
 def get_post(request, post_id):
     """Get a single post"""
     post = Blog.objects.get(id=post_id)
