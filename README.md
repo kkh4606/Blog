@@ -1,6 +1,6 @@
 # Blog
 
-Share your idea and thoughts with MyBlg
+Share your idea and thoughts with MyBlog
 
 ## Features
 
