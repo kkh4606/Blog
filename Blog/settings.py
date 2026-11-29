@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     # My blog app
     "blogs",
     "accounts",
+    # Third party apps.
+    "bootstrap5",
     # Django default apps
     "django.contrib.admin",
     "django.contrib.auth",

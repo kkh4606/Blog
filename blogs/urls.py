@@ -4,7 +4,7 @@ from . import views
 app_name = "my_blog"
 urlpatterns = [
     # Home page
-    path("", views.index, name="index"),
+    path("", views.get_blog_posts, name="index"),
     # Page for showing posts
     path("posts/", views.get_blog_posts, name="posts"),
     # Show a single post page
