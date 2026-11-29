@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
+{% load bootstrap5 %}
 {% block content %}
 <p>Post create:</p>
 <form action="{% url 'my_blog:post_create' %}" method="post">
     {% csrf_token %}
-    {{form.as_div}}
-    <button name="submit">Add post</button>
+    {% bootstrap_form form %}
+    {% bootstrap_button button_type="submit" content="Add" %}
 </form>
 {% endblock %}
