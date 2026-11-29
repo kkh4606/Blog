@@ -2,15 +2,17 @@
 {% block content %}
 
 <p><a href="{% url 'my_blog:post_create' %}">Create new post</a></p>
-<ul>
-    {% for post in posts %}
-    <li><a href="{% url 'my_blog:post' post.id %}">{{post.content}}</a></li>
-    <li>{{post.date_added}}</li>
-    <li>author by: {{post.owner}}</li>
 
-    {% endfor %}
-</ul>
+{% for post in posts %}
+<div class="card w-75">
+    <div class="card-body">
+        <h5 class="card-title">Card title</h5>
+        <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+        <a href="#" class="btn btn-primary">Button</a>
+    </div>
+</div>
 
+{% endfor %}
 
 {% endblock %}
 
