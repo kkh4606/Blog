@@ -1,12 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<p><a href="{% url 'my_blog:post_update' post.id%}">update post</a></p>
 
-<ul>
-    <li>{{post.content}}</li>
-    <li>{{post.date_added | date:'M d, Y H:i:s'}}</li>
-    <li>{{post.owner}}</li>
-</ul>
+<div class="card w-75 mt-2">
+    <div class="card-body">
+        <h5 class="card-title">{{post.date_added | date:'M d,Y'}}</h5>
+        <p class="card-text">{{post.content}}</p>
+        {% if user == post.owner%}
+        <a href="{% url 'my_blog:post_update' post.id %}" class="btn btn-primary btn-sm">Update</a>
+        {% endif %}
 
+    </div>
+</div>
 {% endblock %}

@@ -1,8 +1,6 @@
 {% extends 'base.html' %}
 {% load bootstrap5 %}
 {% block content %}
-<p><a href="{% url 'my_blog:posts' %}">Posts</a></p>
-
 <form action="{% url 'my_blog:post_update' post.id%}" method="post">
 
     {% csrf_token %}

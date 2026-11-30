@@ -4,6 +4,7 @@
 <p>Post create:</p>
 <form action="{% url 'my_blog:post_create' %}" method="post">
     {% csrf_token %}
+
     {% bootstrap_form form %}
     {% bootstrap_button button_type="submit" content="Add" %}
 </form>

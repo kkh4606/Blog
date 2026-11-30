@@ -1,16 +1,18 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<p><a href="{% url 'my_blog:post_create' %}">Create new post</a></p>
+<a type="button" class="btn btn-primary btn-sm mt-1" href="{% url 'my_blog:post_create' %}">Create new post</a>
 
 {% for post in posts %}
-<div class="card w-75">
+
+<div class="card  mt-2">
     <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-        <a href="#" class="btn btn-primary">Button</a>
+        <h5 class="card-title">{{post.date_added | date:'M d, Y'}}</h5>
+        <p class="card-text">{{post.content}}</p>
+        <a type="button" href="{% url 'my_blog:post' post.id %}">See author's posts</a>
     </div>
 </div>
+
 
 {% endfor %}
 
