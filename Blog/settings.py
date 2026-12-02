@@ -55,6 +55,10 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+ALLOWED_HOSTS = [
+    "https://kyawhtwe.pythonanywhere.com/",
+]
+
 ROOT_URLCONF = "Blog.urls"
 
 TEMPLATES = [
