@@ -8,7 +8,7 @@
 <div class="card  mt-2">
     <div class="card-body">
         <h5 class="card-title">{{post.date_added | date:'M d, Y'}}</h5>
-        <p class="card-text">{{post.content}}</p>
+        <p class="card-text">{{post.content}}-public: {{post.public}}</p>
         <a type="button" href="{% url 'my_blog:post' post.id %}">See author's posts</a>
     </div>
 </div>

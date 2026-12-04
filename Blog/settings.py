@@ -56,7 +56,7 @@ MIDDLEWARE = [
 ]
 
 ALLOWED_HOSTS = [
-    "kyawhtwe.pythonanywhere.com",
+    "*",
 ]
 
 ROOT_URLCONF = "Blog.urls"
