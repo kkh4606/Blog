@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load bootstrap5 %}
+{% block content %}
+<form action="{% url 'my_blog:create_comment' post.id %}" method="post">
+    {% csrf_token %}
+
+    {% bootstrap_form form %}
+    {% bootstrap_button button_type="submit" content="Add" %}
+</form>
+{% endblock %}

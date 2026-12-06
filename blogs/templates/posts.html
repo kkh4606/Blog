@@ -1,15 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<a type="button" class="btn btn-primary btn-sm mt-1" href="{% url 'my_blog:post_create' %}">Create new post</a>
+<a type="button" class="btn btn-primary btn-sm mt-2 mb-2" href="{% url 'my_blog:post_create' %}">Create new post</a>
 
 {% for post in posts %}
 
-<div class="card  mt-2">
+<div class="card w-75 mb-1">
     <div class="card-body">
-        <h5 class="card-title">{{post.date_added | date:'M d, Y'}}</h5>
-        <p class="card-text">{{post.content}}-public: {{post.public}}</p>
-        <a type="button" href="{% url 'my_blog:post' post.id %}">See author's posts</a>
+        <h5 class="card-title"><a href="{% url 'my_blog:post' post.id%}">{{post.title}}</a></h5>
+        <p class="card-text">{{post.content}}</p>
+        <a href="{% url 'my_blog:create_comment' post.id %}" class="btn btn-secondary btn-sm">leave a comment</a>
     </div>
 </div>
 

@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import Blog
-from .forms import PostForm
+from .forms import PostForm, PostCommentForm
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 
@@ -71,6 +71,32 @@ def post_update(request, post_id):
     context = {"post": post, "form": form}
 
     return render(request, "post_update.html", context)
+
+
+@login_required
+def create_comment(request, post_id):
+    """Create new comment"""
+
+    post = Blog.objects.get(id=post_id)
+
+    if request.method != "POST":
+        form = PostCommentForm()
+
+    else:
+        form = PostCommentForm(data=request.POST)
+
+        if form.is_valid():
+            new_comment = form.save(commit=False)
+            new_comment.owner = request.user
+            new_comment.post = post
+
+            new_comment.save()
+
+            return redirect("my_blog:posts")
+
+    context = {"form": form, "post": post}
+
+    return render(request, "comment.html", context)
 
 
 def check_post_owner(post, user):
